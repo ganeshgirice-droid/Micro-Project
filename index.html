@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Weather App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="weather-container">
+    <div class="header">
+      <h1>🌤️ Weather App</h1>
+      <p>Live weather for Pune, Maharashtra</p>
+    </div>
+
+    <div class="search-box">
+      <input type="text" id="cityInput" placeholder="Enter city name (default: Pune, Maharashtra)" />
+      <button id="searchBtn">Search</button>
+      <button id="refreshBtn" title="Refresh weather data">🔄</button>
+    </div>
+
+    <div id="errorMsg" class="error-message"></div>
+
+    <div id="loading" class="loading">
+      <div class="spinner"></div>
+      <p>Fetching weather data...</p>
+    </div>
+
+    <div class="indian-cities-section">
+      <h3>🌤️ Major Indian Cities Weather</h3>
+      <div class="cities-grid" id="citiesGrid">
+        <!-- Cities will be populated by JavaScript -->
+      </div>
+    </div>
+
+    <div id="weatherDisplay" class="weather-display">
+      <div class="location">
+        <h2 id="cityName">City Name <span class="live-indicator">🔴 LIVE</span></h2>
+        <p id="dateTime">Current Date & Time</p>
+        <div id="apiStatus" class="api-status">Data source: <span id="apiSource">Loading...</span></div>
+      </div>
+
+      <div class="temperature-display">
+        <div class="temp" id="temperature">--°C</div>
+        <div class="description" id="weatherDescription">Weather Description</div>
+      </div>
+
+      <div class="weather-info">
+        <div class="weather-card">
+          <div class="icon">💧</div>
+          <div class="value" id="humidity">--%</div>
+          <div class="label">Humidity</div>
+        </div>
+
+        <div class="weather-card">
+          <div class="icon">🌬️</div>
+          <div class="value" id="windSpeed">-- km/h</div>
+          <div class="label">Wind Speed</div>
+        </div>
+
+        <div class="weather-card">
+          <div class="icon">🌡️</div>
+          <div class="value" id="feelsLike">--°C</div>
+          <div class="label">Feels Like</div>
+        </div>
+
+        <div class="weather-card">
+          <div class="icon">👁️</div>
+          <div class="value" id="visibility">-- km</div>
+          <div class="label">Visibility</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="comments-container">
+      <h2>💬 Comments</h2>
+      <form id="commentForm" class="comment-form">
+        <textarea id="commentInput" placeholder="Share your thoughts about the weather..." rows="3"></textarea>
+        <div id="commentError" class="comment-error"></div>
+        <button type="submit" disabled>Add Comment</button>
+      </form>
+      <div id="commentsList" class="comments-list"></div>
+    </div>
+  </div>
+
+  <script src="weather-script.js"></script>
+</body>
+</html>
